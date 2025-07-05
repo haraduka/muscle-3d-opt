@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- TODO change title -->
+    <title>
+      Design Optimization of Three-Dimensional Wire Arrangement Considering Wire Crossings for Tendon-driven Robots
+    </title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1XJ0NHR591"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-1XJ0NHR591');
+    </script>
+
+    <meta property="og:url"           content="https://haraduka.github.io/muscle-3d-opt" />
+    <meta property="og:type"          content="website" />
+    <meta property="og:title"         content="
+      Design Optimization of Three-Dimensional Wire Arrangement Considering Wire Crossings for Tendon-driven Robots
+    " />
+    <meta property="og:description"   content="
+    Tendon-driven mechanisms are useful from the perspectives of variable stiffness, redundant actuation, and lightweight design, and they are widely used, particularly in hands, wrists, and waists of robots.
+    The design of these wire arrangements has traditionally been done empirically, but it becomes extremely challenging when dealing with complex structures.
+    Various studies have attempted to optimize wire arrangement, but many of them have oversimplified the problem by imposing conditions such as restricting movements to a 2D plane, keeping the moment arm constant, or neglecting wire crossings.
+    Therefore, this study proposes a three-dimensional wire arrangement optimization that takes wire crossings into account.
+    We explore wire arrangements through a multi-objective black-box optimization method that ensures wires do not cross while providing sufficient joint torque along a defined target trajectory.
+    For a 3D link structure, we optimize the wire arrangement under various conditions, demonstrate its effectiveness, and discuss the obtained design solutions.
+    " />
+    <meta property="og:image" content="https://haraduka.github.io/muscle-3d-opt/assets/img/banner.png" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-8 offset-lg-2 col-md-12">
+
+          <div class="text-center">
+            <h1 class="mt-5"><b>Design Optimization of</b></h1>
+            <h2 class="mt-3"><b>Three-Dimensional Wire Arrangement</b></h2>
+            <h2 class="mt-3"><b>Considering Wire Crossings for Tendon-driven Robots</b></h2>
+            <h4 class="mt-4 conf"><b>IROS2025</b></h4>
+            <ul class="list-inline mt-4">
+              <li class="list-inline-item"><a href="https://haraduka.github.io" target="_blank">Kento Kawaharazuka</a></li>
+              <li class="list-inline-item"><a href="https://shin0805.github.io/" target="_blank">Shintaro Inoue</a></li>
+              <li class="list-inline-item ml-4">Yuta Sahara</li>
+              <li class="list-inline-item ml-4">Keita Yoneda</li>
+              <li class="list-inline-item ml-4">Temma Suzuki</li>
+              <li class="list-inline-item ml-4">Kei Okada</li>
+              <li class="mt-2">
+                JSK Robotics Laboratory, The University of Tokyo, Japan
+              </li>
+            </ul>
+            <ul class="list-inline mt-4">
+              <!-- Arxiv Link -->
+              <li class="list-inline-item">
+                <a href="https://example.com" target="_blank" class="btn btn-dark rounded-button">
+                  <img class="button-icon" src="assets/css/arxiv-logomark-small@2x.png" alt="arXiv" style="width: 20px; height: 20px; margin-right: 5px;"> arXiv
+                </a>
+              </li>
+              <!-- PDF Link -->
+              <!--
+              <li class="list-inline-item">
+                <a href="https://example.com" target="_blank" class="btn btn-dark rounded-button">
+                  <i class="bi-file-pdf button-icon"></i> Paper
+                </a>
+              </li>
+              -->
+              <!-- Video Link -->
+              <li class="list-inline-item">
+                <a href="https://example.com" target="_blank" class="btn btn-dark rounded-button">
+                  <i class="bi-youtube button-icon"></i> Video
+                </a>
+              </li>
+              <!-- GitHub Code Link -->
+              <!--
+              <li class="list-inline-item">
+                <a href="https://example.com" target="_blank" class="btn btn-dark rounded-pill rounded-button">
+                  <i class="bi bi-github"></i> Code
+                </a>
+              </li>
+              -->
+            </ul>
+          </div>
+
+          <div class="row mt-4">
+            <div class="col-lg-10 offset-lg-1">
+              <p>
+    Robots generally have a structure that combines rotational joints and links in a serial fashion.
+    On the other hand, various joint mechanisms are being utilized in practice, such as prismatic joints, closed links, and wire-driven systems.
+    Previous research have focused on individual mechanisms, proposing methods to design robots capable of achieving given tasks by optimizing the length of links and the arrangement of the joints.
+    In this study, we propose a method for the design optimization of robots that combine different types of joints, specifically rotational and prismatic joints.
+    The objective is to automatically generate a robot that minimizes the number of joints and link lengths while accomplishing a desired task, by utilizing a black-box multi-objective optimization approach.
+    This enables the simultaneous observation of a diverse range of body designs through the obtained Pareto solutions.
+    Our findings confirm the emergence of practical and known combinations of rotational and prismatic joints, as well as the discovery of novel joint combinations.
+              </p>
+            </div>
+          </div>
+
+          <div align="center" class="row mt-4 mb-4">
+            <div class="col-lg-6 offset-lg-3">
+              <img src="assets/img/concept.png" class="img-fluid">
+            </div>
+          </div>
+
+          <div class="col-lg-10 offset-lg-1"><hr class="mt-4 mb-4"></div>
+          <div class="col-lg-10 offset-lg-1">
+            <h4>Design Optimization of Three-dimensional Wire Arrangement Considering Wire Crossings</h4>
+            <p>
+            The overview of the three-dimensional wire arrangement optimization considering wire crossings and feasible joint torque space.
+            </p>
+
+            <p>
+            The body structure considered is a two-link three-dimensional structure.
+            By placing the start, relay, and end points of the wires on each link, this structure is actuated.
+            The task is to achieve a given joint angle trajectory.
+            Therefore, a sequence of joint angles is provided.
+            Here, it is required that no wire crossings occur along the trajectory and that sufficient feasible joint torque is ensured.
+            The goal of this study is to explore a wire arrangement that satisfies these conditions.
+            </p>
+
+            <p>
+            We arrange M wires on the structure, with each wire having N start, relay, and end points.
+            </p>
+            <div align="center" class="row mt-4 mb-4">
+              <div class="col-lg-12">
+                <img src="assets/img/overview.png" class="img-fluid">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-10 offset-lg-1"><hr class="mt-4 mb-4"></div>
+          <div class="col-lg-10 offset-lg-1">
+            <h4>Simulation Results</h4>
+            <p>
+            The sampling results, design solutions, and torque evaluation for simulation experiments on a 2-DOF joint at N={2, 3} and M=3.
+            </p>
+            <div align="center" class="row mt-4 mb-4">
+              <div class="col-lg-10 offset-lg-1">
+                <img src="assets/img/exp-12-m3.png" class="img-fluid">
+              </div>
+            </div>
+
+            <p>
+            The sampling results, design solutions, and torque evaluation for simulation experiments on a 2-DOF joint at N={2, 3} and M=4.
+            </p>
+            <div align="center" class="row mt-4 mb-4">
+              <div class="col-lg-10 offset-lg-1">
+                <img src="assets/img/exp-12-m4.png" class="img-fluid">
+              </div>
+            </div>
+
+            <p>
+            The sampling results, design solutions, and torque evaluation for simulation experiments on a 3-DOF joint at N={2, 3} and M=4.
+            </p>
+            <div align="center" class="row mt-4 mb-4">
+              <div class="col-lg-10 offset-lg-1">
+                <img src="assets/img/exp-34-m4.png" class="img-fluid">
+              </div>
+            </div>
+
+            <p>
+            The sampling results, design solutions, and torque evaluation for simulation experiments on a 3-DOF joint at N={2, 3} and M=5.
+            </p>
+            <div align="center" class="row mt-4 mb-4">
+              <div class="col-lg-10 offset-lg-1">
+                <img src="assets/img/exp-34-m5.png" class="img-fluid">
+              </div>
+            </div>
+
+            <p>
+            The sampling results, design solutions, and torque evaluation for simulation experiments on a 3-DOF joint at N={2, 3} and M=6.
+            </p>
+            <div align="center" class="row mt-4 mb-4">
+              <div class="col-lg-10 offset-lg-1">
+                <img src="assets/img/exp-34-m6.png" class="img-fluid">
+              </div>
+            </div>
+
+          </div>
+
+          <!-- bibtex -->
+          <div class="col-lg-10 offset-lg-1"><hr class="mt-4 mb-4"></div>
+          <div class="col-lg-10 offset-lg-1">
+            <h4 id="bibtex">Bibtex</h4>
+            <pre>
+@inproceedings{kawaharazuka2025arrange3d,
+  author={K. Kawaharazuka and S. Inoue and Y. Sahara and K. Yoneda and T. Suzuki and K. Okada},
+  title={{Design Optimization of Three-Dimensional Wire Arrangement Considering Wire Crossings for Tendon-driven Robots}},
+  booktitle={2025 IEEE/RSJ International Conference on Intelligent Robots and Systems},
+  year=2025,
+}
+            </pre>
+          </div>
+
+          <!-- contact -->
+          <div class="col-lg-10 offset-lg-1"><hr class="mt-4 mb-4"></div>
+          <div class="col-lg-10 offset-lg-1 mb-5">
+            <h4 id="contact">Contact</h4>
+            <p>
+            If you have any questions, please feel free to contact
+            <a href="https://haraduka.github.io" target="_blank">Kento Kawaharazuka</a>.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
